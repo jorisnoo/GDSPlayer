@@ -48,8 +48,8 @@ private final class StreamTitleObserver: NSObject, AVPlayerItemMetadataOutputPus
 
 @MainActor
 final class RadioPlayer {
-    private let streamURL = URL(string: "https://gdsfm.out.airtime.pro/gdsfm_a")!
-    private let apiURL = URL(string: "https://gdsfm.airtime.pro/api/live-info-v2?timezone=utc")!
+    private let streamURL = URL(string: "https://live.gds.fm/main.mp3")!
+    private let apiURL = URL(string: "https://live.gds.fm/api/live-info-v2?timezone=utc")!
 
     private var player: AVPlayer?
     private var pollingTimer: Timer?

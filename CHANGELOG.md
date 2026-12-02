@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.8] - 2026-12-02
+
+### Fixed
+
+- Restored live playback and now-playing information after GDS.FM moved to a new streaming server.
+
 ## [0.2.7] - 2026-10-30
 
 ### Added
