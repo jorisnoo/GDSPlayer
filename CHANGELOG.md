@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.9] - 2026-12-02
+
+### Changed
+
+- No changes to the app. This release checks the automated Homebrew update.
+
 ## [0.2.8] - 2026-12-02
 
 ### Fixed
