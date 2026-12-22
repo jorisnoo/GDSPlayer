@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private weak var openMenu: NSMenu?
     private var nowPlayingItems: [NSMenuItem] = []
     private weak var playPauseItem: NSMenuItem?
+    private weak var lastHandledEvent: NSEvent?
 
     #if !APP_STORE
     let updates = AppUpdateController(owner: "jorisnoo", repo: "GDSPlayer", releasePrefix: "GDS.FM")
@@ -86,10 +87,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func statusItemClicked(_ sender: NSStatusBarButton) {
-        guard let event = NSApp.currentEvent else { return }
+        // Accessibility presses do not replace NSApp.currentEvent, so ignore an event we already handled.
+        let event = NSApp.currentEvent.flatMap { $0 === lastHandledEvent ? nil : $0 }
+        defer { lastHandledEvent = NSApp.currentEvent }
 
         let clickToPlay = PreferencesManager.shared.clickToPlay
-        let isMenuClick = clickToPlay ? event.type == .rightMouseUp : event.type == .leftMouseUp
+        let isMenuClick: Bool
+        switch event?.type {
+        case .rightMouseUp:
+            isMenuClick = clickToPlay
+        case .leftMouseUp:
+            isMenuClick = !clickToPlay || event?.modifierFlags.contains(.control) == true
+        default:
+            isMenuClick = true
+        }
 
         if isMenuClick {
             let menu = buildMenu()
