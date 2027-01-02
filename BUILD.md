@@ -108,36 +108,18 @@ The workflow:
 
 App Store builds are sandboxed and exclude AppUpdater.
 
-### Local Build
+The shared GDSPlayer scheme runs Debug locally and archives AppStore Release in Organizer. The GitHub release script specifies Release explicitly. For the [Mac App Store draft](docs/app-store-setup.md), build a local archive with the locked remote packages and an explicit version and build number.
 
-```bash
-./scripts/build-appstore.sh --clean --version 1.2.3
+```sh
+./scripts/build-appstore.sh --version 1.0.0 --build 1 --archive-only
+./scripts/test-appstore-analytics.sh
 ```
 
-This uses the `AppStore Release` configuration which:
-- Enables sandbox via `GDSPlayer-AppStore.entitlements`
-- Defines `APP_STORE` compilation flag (excludes AppUpdater)
-- Uses App Store code signing
+The archive is at `build/app-store/1.0.0-1/GDS.FM.xcarchive`. It uses automatic signing with locally available identities. A development-signed archive still needs distribution signing. The script never registers identifiers, requests provisioning updates, uploads a build or creates a Git tag.
 
-### Export for App Store Submission
+For a local package export, install the team's Mac App Store profile and distribution signing identities, then omit `--archive-only`. The result is `build/app-store/1.0.0-1/export/GDS.FM.pkg`. Open the archive in Organizer to validate it. Use a higher build number for each subsequent upload.
 
-After building, submit via Xcode:
-
-1. Open Xcode
-2. Window → Organizer
-3. Select the archive
-4. Click "Distribute App"
-5. Choose "App Store Connect"
-6. Follow the upload wizard
-
-Or use command line:
-```bash
-xcrun altool --upload-app \
-    --type macos \
-    --file "build/GDS.FM-1.2.3.pkg" \
-    --username "your@email.com" \
-    --password "xxxx-xxxx-xxxx-xxxx"
-```
+Keep any archives you need outside `build/` before running the direct distribution script with `--clean`. That script clears the entire build folder.
 
 ## AppUpdater Configuration
 
@@ -191,13 +173,11 @@ Options:
 
 ### build-appstore.sh
 
-Wrapper script that calls `build-release.sh` with `--configuration "AppStore Release"`.
-
-```bash
-./scripts/build-appstore.sh [OPTIONS]
-
-Accepts same options as build-release.sh except --configuration
+```sh
+./scripts/build-appstore.sh --version X.Y.Z [--build N] [--archive-only] [--clean]
 ```
+
+Build defaults to 1. Cleaning removes only the selected store version and build. Use this script for store archives. The Developer ID script packages the direct download.
 
 ## Troubleshooting
 
@@ -267,7 +247,7 @@ If app doesn't work in sandbox:
 
 ### For App Store Release
 
-- [ ] Build with `./scripts/build-appstore.sh`
+- [ ] Build with `./scripts/build-appstore.sh --version X.Y.Z --build N`
 - [ ] Test in sandboxed environment
 - [ ] Verify AppUpdater not present (`nm -g` output)
 - [ ] Submit via Xcode Organizer

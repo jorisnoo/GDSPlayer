@@ -10,6 +10,13 @@ final class PreferencesManager {
 
     private init() {}
 
+    #if APP_STORE
+    var shareAnalytics: Bool {
+        get { UserDefaults.standard.bool(forKey: "shareAnalytics") }
+        set { UserDefaults.standard.set(newValue, forKey: "shareAnalytics") }
+    }
+    #endif
+
     var selectedMusicService: MusicService {
         get {
             guard let rawValue = UserDefaults.standard.string(forKey: musicServiceKey),

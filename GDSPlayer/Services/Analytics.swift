@@ -2,6 +2,16 @@ import Foundation
 import Aptabase
 
 enum Analytics {
+    private static var initialized = false
+
+    private static var isEnabled: Bool {
+        #if APP_STORE
+        initialized && PreferencesManager.shared.shareAnalytics
+        #else
+        initialized
+        #endif
+    }
+
     private static var distribution: String {
         #if APP_STORE
         "app_store"
@@ -17,16 +27,22 @@ enum Analytics {
     }
 
     static func initialize() {
-        guard let appKey = Bundle.main.infoDictionary?["AptabaseAppKey"] as? String,
+        #if APP_STORE
+        guard PreferencesManager.shared.shareAnalytics else { return }
+        #endif
+        guard !initialized,
+              let appKey = Bundle.main.infoDictionary?["AptabaseAppKey"] as? String,
               !appKey.isEmpty
         else { return }
 
         let host = Bundle.main.infoDictionary?["AptabaseHost"] as? String
         let options = InitOptions(host: host)
         Aptabase.shared.initialize(appKey: appKey, with: options)
+        initialized = true
     }
 
     static func appOpened() {
+        guard isEnabled else { return }
         if isFirstLaunch {
             track("installed")
             UserDefaults.standard.set(true, forKey: hasTrackedInstallKey)
@@ -37,6 +53,7 @@ enum Analytics {
 
     /// Tracks the close and waits up to two seconds for pending events to be sent.
     static func appClosed() async {
+        guard isEnabled else { return }
         track("app_closed")
 
         // trackEvent queues the event in a background task, so let it land before flushing.
@@ -62,14 +79,20 @@ enum Analytics {
     }
 
     static func outboundLinkClick(url: String) {
+        #if APP_STORE
+        // Search terms and song IDs can occur in both the path and the query.
+        guard let host = URL(string: url)?.host else { return }
+        track("outbound_link_click", props: ["host": host])
+        #else
         track("outbound_link_click", props: ["url": url])
+        #endif
     }
 
     /// Reports a handled error. Only the error's domain and code are sent, never its
     /// message, which can contain file names or other user content. Cancellations
     /// are skipped.
     static func trackError(_ error: Error) {
-        guard !(error is CancellationError) else { return }
+        guard isEnabled, !(error is CancellationError) else { return }
         let nsError = error as NSError
         if nsError.domain == NSCocoaErrorDomain && nsError.code == NSUserCancelledError { return }
         if nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled { return }
@@ -77,6 +100,7 @@ enum Analytics {
     }
 
     private static func track(_ event: String, props: [String: Value] = [:]) {
+        guard isEnabled else { return }
         var allProps = props
         allProps["distribution"] = distribution
 

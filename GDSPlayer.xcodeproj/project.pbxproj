@@ -7,12 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EEA106B74D5A4CD89CB8066B /* privacy.md in Resources */ = {isa = PBXBuildFile; fileRef = EEA106B74D5A4CD89CB8066A /* privacy.md */; };
 		CF6868C62F2780B500C31A17 /* AppUpdater in Frameworks */ = {isa = PBXBuildFile; productRef = CF6868C52F2780B500C31A17 /* AppUpdater */; };
 		CF7A12D02F35A10000AB1234 /* Aptabase in Frameworks */ = {isa = PBXBuildFile; productRef = CF7A12CF2F35A10000AB1234 /* Aptabase */; };
 		CFE702E32F275FEB00C579E9 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = CFE702E22F275FEB00C579E9 /* AppIcon.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		EEA106B74D5A4CD89CB8066A /* privacy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = privacy.md; path = docs/privacy.md; sourceTree = "<group>"; };
 		CF1A4B0A2F25C28300B95871 /* GDS.FM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GDS.FM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFE702E22F275FEB00C579E9 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -55,6 +57,7 @@
 				CF4891A52F1D1DEB002E107B /* GDSPlayer */,
 				CF1A4B0A2F25C28300B95871 /* GDS.FM.app */,
 				CFE702E22F275FEB00C579E9 /* AppIcon.icon */,
+				EEA106B74D5A4CD89CB8066A /* privacy.md */,
 			);
 			sourceTree = "<group>";
 		};
@@ -126,6 +129,7 @@
 			isa = PBXResourcesBuildPhase;
 			files = (
 				CFE702E32F275FEB00C579E9 /* AppIcon.icon in Resources */,
+				EEA106B74D5A4CD89CB8066B /* privacy.md in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
@@ -273,6 +277,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
+				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) privacy.md";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GDSPlayer/Info.plist;
 				INFOPLIST_KEY_LSUIElement = YES;
@@ -308,6 +313,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
+				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) privacy.md";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GDSPlayer/Info.plist;
 				INFOPLIST_KEY_LSUIElement = YES;
@@ -463,17 +469,21 @@
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_USER_SELECTED_FILES = NO;
 				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) AppUpdater.o";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GDSPlayer/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = GDS.FM;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 Noordermeer GmbH";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ch.noordermeer.GDSPlayer;
 				PRODUCT_NAME = GDS.FM;
 				REGISTER_APP_GROUPS = YES;
@@ -499,17 +509,21 @@
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_USER_SELECTED_FILES = NO;
 				EXCLUDED_SOURCE_FILE_NAMES = "$(inherited) AppUpdater.o";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GDSPlayer/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = GDS.FM;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2027 Noordermeer GmbH";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ch.noordermeer.GDSPlayer;
 				PRODUCT_NAME = GDS.FM;
 				REGISTER_APP_GROUPS = YES;

@@ -29,7 +29,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private weak var playPauseItem: NSMenuItem?
     private weak var lastHandledEvent: NSEvent?
 
-    #if !APP_STORE
+    #if APP_STORE
+    private var privacyWindow: NSWindow?
+    #else
     let updates = AppUpdateController(owner: "jorisnoo", repo: "GDSPlayer", releasePrefix: "GDS.FM")
     #endif
 
@@ -281,9 +283,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         clickToMenuItem.state = clickToPlay ? .off : .on
         settingsMenu.addItem(clickToMenuItem)
 
+        #if APP_STORE
+        settingsMenu.addItem(.separator())
+
+        let analyticsItem = NSMenuItem(
+            title: "Share Usage & Diagnostics",
+            action: #selector(toggleAnalytics),
+            keyEquivalent: ""
+        )
+        analyticsItem.target = self
+        analyticsItem.state = PreferencesManager.shared.shareAnalytics ? .on : .off
+        settingsMenu.addItem(analyticsItem)
+        #endif
+
         let settingsItem = NSMenuItem(title: "Settings", action: nil, keyEquivalent: "")
         settingsItem.submenu = settingsMenu
         menu.addItem(settingsItem)
+
+        #if APP_STORE
+        let privacyItem = NSMenuItem(title: "Privacy Policy", action: #selector(showPrivacyPolicy), keyEquivalent: "")
+        privacyItem.target = self
+        menu.addItem(privacyItem)
+        #endif
 
         menu.addItem(.separator())
 
@@ -362,6 +383,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func quit() {
         NSApplication.shared.terminate(nil)
     }
+
+    #if APP_STORE
+    @objc private func showPrivacyPolicy() {
+        if privacyWindow == nil {
+            guard let url = Bundle.main.url(forResource: "privacy", withExtension: "md"),
+                  let policy = try? String(contentsOf: url, encoding: .utf8) else {
+                NSWorkspace.shared.open(URL(string: "https://github.com/jorisnoo/GDSPlayer/blob/main/docs/privacy.md")!)
+                return
+            }
+            let window = NSWindow(contentViewController: NSHostingController(rootView: PrivacyPolicyView(policy: policy)))
+            window.title = "GDS.FM Privacy Policy"
+            window.setContentSize(NSSize(width: 560, height: 600))
+            window.isReleasedWhenClosed = false
+            window.center()
+            privacyWindow = window
+        }
+        NSApp.activate()
+        privacyWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    @objc private func toggleAnalytics() {
+        let preferences = PreferencesManager.shared
+        if preferences.shareAnalytics {
+            preferences.shareAnalytics = false
+            return
+        }
+
+        let alert = NSAlert()
+        alert.messageText = "Share usage and diagnostics?"
+        alert.informativeText = """
+        Help Noordermeer improve GDS.FM by sending usage events, device details and error reports to Aptabase. Aptabase can estimate your country and region. Reports exclude track names.
+
+        You can turn this off in Settings at any time.
+        """
+        alert.addButton(withTitle: "Share")
+        alert.addButton(withTitle: "Cancel")
+        NSApp.activate()
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        preferences.shareAnalytics = true
+        Analytics.initialize()
+    }
+    #endif
 
     @objc private func searchTrack(_ sender: NSMenuItem) {
         guard let info = sender.representedObject as? [String: String],

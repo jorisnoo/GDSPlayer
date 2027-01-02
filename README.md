@@ -28,7 +28,7 @@ Or download the latest DMG from [Releases](https://github.com/jorisnoo/GDSPlayer
 
 ## Requirements
 
-- macOS 15+ (Catalina)
+- macOS 15 (Sequoia) or later
 - Xcode 16+
 
 ## Build
@@ -36,7 +36,7 @@ Or download the latest DMG from [Releases](https://github.com/jorisnoo/GDSPlayer
 1. Open `GDSPlayer.xcodeproj` in Xcode
 2. Build and run (⌘R)
 
-For releases, signed builds and notarisation, see [RELEASING.md](RELEASING.md).
+For direct downloads, signing and notarisation, see [RELEASING.md](RELEASING.md). The [Mac App Store submission](docs/app-store-setup.md) has a separate archive and checklist.
 
 ## License
 
